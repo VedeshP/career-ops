@@ -30,6 +30,7 @@ Always preview a plugin first with `--dry-run`, show the user what it found, the
 - Settings live in `config/plugins.yml` (ignored by git). `node plugins.mjs enable <id> --confirm` rewrites that file and drops comments, so keep notes here, not there.
 - After editing any file in `plugins.local/<id>/`, the plugin is blocked until re-pinned: run its tests, then `node plugins.mjs trust <id>`.
 - Tests: `node plugins.local/<id>/test/smoke.mjs` and `node plugins.local/<id>/test/parse.test.mjs`.
+- This skill's source is `.agents/skills/career-plugins/SKILL.md`. Edit only that file, then run `node my-tools/sync-skills.mjs` to copy it to the Antigravity, Claude Code, OpenCode, Qwen, Grok and Kimi folders.
 
 ## 3. LinkedIn posts (`linkedin-posts`)
 
