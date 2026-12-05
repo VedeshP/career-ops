@@ -89,7 +89,9 @@ The sheet id is in `data/companies/source.json` (not committed). The sheet has 4
 
 **Scan their openings**
 - `node discover-ats.mjs --in data/companies/companies.yml --summary` previews which companies have a scannable public board. `--write` adds them to `portals.yml`, so `scan` covers them. Show the preview and get a yes before `--write`.
-- `data/companies/discover-preview.txt` holds the last preview.
+- `data/companies/discover-preview.txt` holds the last preview. As of 2026-12-05, 68 companies from the sheet are in `portals.yml`: 46 on Greenhouse, Lever, Ashby and similar, and 22 MNCs on Workday.
+- Probing hundreds of companies trips rate limits (Workable and Workday's Cloudflare answer HTTP 429). A "probe error" is not "no board": rerun those companies in small batches with pauses, and pass `--vendors` without `workable` for Indian companies.
+- Workday needs each company's exact careers URL as a `workday:` hint. `data/companies/workday-unverified.yml` holds 35 more MNC Workday URLs (Nvidia, Dell, HPE, Qualcomm, AMD, Morgan Stanley, Deutsche Bank and others) that Workday throttled before they could be confirmed. Retry them on a later day, one at a time, with `node discover-ats.mjs --in <file> --vendors workday --summary`, and `--write` only the ones that resolve.
 
 **Outreach, one company at a time**
 1. `node my-tools/companies.mjs next --n 10` (add `--priority 1,2` or `--sheet Ahmedabad`) lists who to work on.
