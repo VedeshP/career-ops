@@ -140,8 +140,14 @@ voice-dna.md
 
 # Plugin layer — opt-in toggles + user-installed plugins + integrity lock (never auto-updated)
 config/plugins.yml
-plugins.local/
+plugins.local/*
 plugins.lock
+# Personal fork: my own plugins ARE tracked. Code only: keys stay in .env, and
+# every plugin keeps its state and inputs under data/ (ignored above).
+!plugins.local/youtube-channels/
+!plugins.local/whatsapp-channels/
+!plugins.local/linkedin-posts/
+plugins.local/**/node_modules/
 
 # Secrets (never commit — use .env.example as template)
 .env

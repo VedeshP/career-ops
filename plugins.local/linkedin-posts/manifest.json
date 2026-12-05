@@ -1,0 +1,13 @@
+{
+  "id": "linkedin-posts",
+  "name": "LinkedIn hiring posts (via Google search)",
+  "version": "0.1.0",
+  "apiVersion": 1,
+  "description": "Finds recent public LinkedIn 'we're hiring' posts for your target roles through Google search; never contacts linkedin.com.",
+  "hooks": ["ingest", "search"],
+  "jobPostings": true,
+  "requiredEnv": ["SERPER_API_KEY"],
+  "allowedHosts": ["google.serper.dev"],
+  "skill": "skill.md",
+  "humanInTheLoop": true
+}
